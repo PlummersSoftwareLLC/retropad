@@ -1,30 +1,26 @@
-!IFNDEF CC
-CC=cl
-!ENDIF
+CC = gcc
+WINDRES = windres
+CFLAGS = -Wall -Wextra -DUNICODE -D_UNICODE -mwindows
+LDFLAGS = -mwindows
+LIBS = -luser32 -lgdi32 -lcomdlg32 -lcomctl32 -lshell32
 
-!IFNDEF RC
-RC=rc
-!ENDIF
-
-CFLAGS=/nologo /DUNICODE /D_UNICODE /W4 /EHsc
-LDFLAGS=/nologo
-LIBS=user32.lib gdi32.lib comdlg32.lib comctl32.lib shell32.lib
-
-OBJS=retropad.obj file_io.obj retropad.res
+OBJS = retropad.o file_io.o retropad.res.o
 
 all: retropad.exe
 
 retropad.exe: $(OBJS)
-	$(CC) $(CFLAGS) $(LDFLAGS) retropad.obj file_io.obj retropad.res $(LIBS) /Fe:$@
+	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
 
-retropad.obj: retropad.c resource.h file_io.h
-	$(CC) $(CFLAGS) /c retropad.c
+retropad.o: retropad.c resource.h file_io.h
+	$(CC) $(CFLAGS) -c retropad.c
 
-file_io.obj: file_io.c file_io.h resource.h
-	$(CC) $(CFLAGS) /c file_io.c
+file_io.o: file_io.c file_io.h resource.h
+	$(CC) $(CFLAGS) -c file_io.c
 
-retropad.res: retropad.rc resource.h res\retropad.ico
-	$(RC) /fo retropad.res retropad.rc
+retropad.res.o: retropad.rc resource.h res/retropad.ico
+	$(WINDRES) retropad.rc -o retropad.res.o
 
 clean:
-	-del /q retropad.exe retropad.obj file_io.obj retropad.res 2> NUL
+	rm -f retropad.exe $(OBJS)
+
+.PHONY: all clean

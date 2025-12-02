@@ -15,22 +15,25 @@ git clone https://github.com/your/repo.git retropad
 cd retropad
 ```
 
-## Build with MSVC (`nmake`)
-From a Developer Command Prompt:
-```bat
-nmake /f makefile
-```
-This runs `rc` then `cl` and produces `retropad.exe` in the repo root. Clean with:
-```bat
-nmake /f makefile clean
-```
-
-## Build with MinGW (optional)
+## Build with MinGW (default)
 If you have `gcc`, `windres`, and `make` on PATH:
 ```bash
 make
 ```
-Artifacts end up in the repo root (`retropad.exe`, object files, and `retropad.res`). Clean with `make clean`.
+This produces `retropad.exe` in the repo root. Clean with:
+```bash
+make clean
+```
+
+## Build with MSVC (alternative)
+From a Developer Command Prompt:
+```bat
+nmake /f makefile.msvc
+```
+This runs `rc` then `cl` and produces `retropad.exe` in the repo root. Clean with:
+```bat
+nmake /f makefile.msvc clean
+```
 
 ## Run
 Double-click `retropad.exe` or start from a prompt:
@@ -53,8 +56,8 @@ Double-click `retropad.exe` or start from a prompt:
 - `resource.h` — resource IDs.
 - `retropad.rc` — menus, accelerators, dialogs, version info, icon.
 - `res/retropad.ico` — application icon.
-- `makefile` — MSVC `nmake` build script.
 - `Makefile` — MinGW/GNU make build script.
+- `makefile.msvc` — MSVC `nmake` build script.
 
 ## Common build hiccups
 - If `nmake` is missing, use a Developer Command Prompt (it sets up `PATH`).
